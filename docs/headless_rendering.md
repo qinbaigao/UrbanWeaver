@@ -82,8 +82,7 @@ python scripts/headless_capture.py \
   --quality-profile review --mode overview
 ```
 
-Use `--quality-profile presentation` only for final paper figures; use
-`interactive` for screenshots meant to match manual Viewer inspection.
+Choose `--quality-profile presentation` for a high-quality still or `interactive` to match manual Viewer inspection.
 
 Then submit the image to the optional VLM gate:
 

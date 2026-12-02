@@ -8,12 +8,6 @@ UrbanWeaver turns a text brief into a city with connected streets, buildings, fl
 
 ![Figure 1. A city overview, two furnished rooms with mobile robots, an office floor plan and street-level interaction.](docs/media/figure1.png)
 
-## Robot delivery across two buildings
-
-A Fetch robot collects a cup in room A403, descends by elevator, crosses the street and takes a second elevator to room B716, where it places the cup on a table. The 72-second scripted demonstration follows the route through corridors, entrances and a marked crossing.
-
-https://github.com/user-attachments/assets/828aa053-e425-4e9c-9de8-03fb6ca75c56
-
 ## Generate a first city offline
 
 From the repository root in a Python 3.10 or 3.11 environment, run:
@@ -26,7 +20,7 @@ python -m cityg validate outputs/first_city/city.json
 python -m cityg view outputs/first_city
 ```
 
-This example uses the deterministic planner and procedural geometry. It runs on CPU. The Viewer ships prebuilt.
+This CPU example generates a 20-building neighborhood and opens the prebuilt Viewer. For a mixed district or a high-rise district, choose another scene specification in [examples](examples).
 
 ## Generate from a text instruction
 
@@ -53,7 +47,7 @@ hf download qinbaigaogao/UrbanWeaver-Assets --repo-type dataset --local-dir ../U
 python ../UrbanWeaver-Assets/install_assets.py --project .
 ```
 
-The installer registers all assets for the default generation pipeline.
+The installer registers the downloaded assets for the generation pipeline. If a requested room layout needs furniture that is unavailable, the pipeline reports partial furnishing coverage.
 
 If you only need ground textures for grass and paving, run `python scripts/download_polyhaven_ground_materials.py`.
 
@@ -65,3 +59,9 @@ To enable missing-asset generation, configure an existing Hunyuan worker with `A
 - For reproducible screenshots and visual review, see [headless rendering](docs/headless_rendering.md).
 - For CPU physics validation, use the separate environment in [ovphysx.yml](environments/ovphysx.yml).
 - The project code is licensed under [Apache 2.0](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) for upstream terms.
+
+## Robot delivery across two buildings
+
+A Fetch robot collects a cup in room A403, descends by elevator, crosses the street and takes a second elevator to room B716, where it places the cup on a table. The 72-second scripted demonstration follows the route through corridors, entrances and a marked crossing.
+
+https://github.com/user-attachments/assets/828aa053-e425-4e9c-9de8-03fb6ca75c56

@@ -51,7 +51,7 @@ python scripts/headless_capture.py \
   --quality-profile review --mode overview
 ```
 
-论文定稿图可用 `--quality-profile presentation`，需要与手动浏览的效果对应时可用 `interactive`。如需用 VLM 核对这张截图，执行：
+高质量静帧可用 `--quality-profile presentation`，需要与手动浏览的效果对应时可用 `interactive`。如需用 VLM 核对这张截图，执行：
 
 ```bash
 PYTHONPATH=src python -m cityg visual-review \

@@ -8,12 +8,6 @@ UrbanWeaver 从一段文字需求出发，构建包含相连街道、建筑、�
 
 ![图 1：城市鸟瞰、两个配有移动机器人的精装房间、一层办公空间的剖视图，以及街道上的机器人作业。](docs/media/figure1.png)
 
-## 机器人跨楼配送演示
-
-Fetch 机器人从 A 栋 403 房间取走杯子，乘电梯下楼，沿人行道通过斑马线，再进入 B 栋乘电梯到七楼，把杯子放在 716 房间的桌上。这段 72 秒的脚本演示展示了走廊、楼门和街道如何连成一条完整路线。
-
-https://github.com/user-attachments/assets/828aa053-e425-4e9c-9de8-03fb6ca75c56
-
 ## 离线生成第一个城市
 
 在仓库根目录下，使用 Python 3.10 或 3.11 运行：
@@ -26,7 +20,7 @@ python -m cityg validate outputs/first_city/city.json
 python -m cityg view outputs/first_city
 ```
 
-这个示例使用确定性规划和程序化几何，在 CPU 上即可运行。仓库已包含编译好的 Viewer。
+这组命令可以在 CPU 上生成一个含 20 栋建筑的住宅区，并用随附的 Viewer 打开。要换成混合街区或高层城区，可以从 [examples](examples) 选择其他场景配置。
 
 ## 从自然语言生成城市
 
@@ -53,7 +47,7 @@ hf download qinbaigaogao/UrbanWeaver-Assets --repo-type dataset --local-dir ../U
 python ../UrbanWeaver-Assets/install_assets.py --project .
 ```
 
-安装后，默认生成流程即可使用整个资产包。
+安装脚本会将下载的资产登记到生成流程。如果某个房间布局需要的家具仍然缺失，流程会报告实际完成的陈设范围。
 
 如果只需要草地、铺装等地表的 PBR 纹理，可通过 `python scripts/download_polyhaven_ground_materials.py` 下载。
 
@@ -65,3 +59,9 @@ python ../UrbanWeaver-Assets/install_assets.py --project .
 - 可复现截图和视觉复查见[无头渲染指南](docs/headless_rendering.zh-CN.md)。
 - CPU 物理验证使用独立的 [ovphysx 环境](environments/ovphysx.yml)。
 - 项目代码采用 [Apache 2.0](LICENSE) 许可。第三方组件与资产的许可见[第三方声明](THIRD_PARTY_NOTICES.md)。
+
+## 机器人跨楼配送演示
+
+Fetch 机器人从 A 栋 403 房间取走杯子，乘电梯下楼，沿人行道通过斑马线，再进入 B 栋乘电梯到七楼，把杯子放在 716 房间的桌上。这段 72 秒的脚本演示展示了走廊、楼门和街道如何连成一条完整路线。
+
+https://github.com/user-attachments/assets/828aa053-e425-4e9c-9de8-03fb6ca75c56

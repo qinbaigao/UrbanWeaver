@@ -23,11 +23,22 @@ def add_review_decorations(registry, annotations, *, project_root, asset_ids=Non
         if item['id'] in seen or registry.get(item['id']) is not None:
             raise ValueError('Decoration trial IDs must not overwrite other assets')
         seen.add(item['id'])
-        source = AssetRegistry(root/item['registry'])
-        record = source.get(item['source_id'])
-        path = source.resolve_path(record.geometry_path).resolve() if record and record.geometry_path else None
-        if not path or not path.is_file() or sha256(path.read_bytes()).hexdigest() != item['sha256']:
-            raise ValueError(f'Decoration geometry changed or missing: {item["id"]}')
+        # Installed packs can supply the source directly. Private staging
+        # catalogs and their optional decoration meshes may be absent.
+        sources = [registry]
+        catalog = root/item['registry']
+        if catalog.is_file():
+            sources.append(AssetRegistry(catalog))
+        for source in sources:
+            record = source.get(item['source_id'])
+            if record and record.geometry_path:
+                path = source.resolve_path(record.geometry_path).resolve()
+                if path.is_file():
+                    break
+        else:
+            continue
+        if sha256(path.read_bytes()).hexdigest() != item['sha256']:
+            raise ValueError(f'Decoration geometry checksum mismatch: {item["id"]}')
         scale = item.get('scale', 1)
         if type(scale) not in (float,int) or not math.isfinite(scale) or not .4 <= scale <= 3:
             raise ValueError('Unsafe curated physical scale')

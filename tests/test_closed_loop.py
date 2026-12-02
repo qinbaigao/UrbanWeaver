@@ -10,11 +10,24 @@ from cityg.closed_loop import (
     ClosedLoopCoordinator,
     IssueRouter,
 )
-from repair_fixtures import inject_error
 from cityg.schemas import CitySpec
 from cityg.serialization import to_primitive
 from cityg.services import ManifestBackend, OpenUSDBackend
 from cityg.validation import ValidationReport
+
+
+def disconnect_first_entrance(city):
+    from copy import deepcopy
+
+    result = deepcopy(city)
+    building = next(result.iter_buildings())
+    program = result.world_program
+    relation = next(r for r in program.relations
+                    if r.relation_type == "accessible_from" and r.source_id == building.id)
+    program.relations.remove(relation)
+    node = next(n for n in program.nodes if n.entity_id == building.id)
+    node.relation_ids.remove(relation.id)
+    return result
 
 
 class FakeService:
@@ -193,7 +206,7 @@ class ClosedLoopCoordinatorTests(unittest.TestCase):
         from unittest.mock import Mock
 
         pipeline = coordinator(FakeService(responses()), candidate_transform=lambda city:
-                               inject_error(city, "disconnected_entrance", variant=0))
+                               disconnect_first_entrance(city))
         def unchanged(city, report):
             return SimpleNamespace(
                 city=city, validation=report, attempts=(), touched_entity_ids=(),
@@ -277,7 +290,7 @@ class ClosedLoopCoordinatorTests(unittest.TestCase):
                 and item.source_id == "building_000"
             )
             removed["relation"] = to_primitive(relation)
-            return inject_error(city, "disconnected_entrance", variant=0)
+            return disconnect_first_entrance(city)
 
         def repair_response():
             return json.dumps(
