@@ -1,3 +1,4 @@
+import math
 import unittest
 from scripts.city_render.landscape_math import backdrop_height, outside_distance, top_ray_vertical
 
@@ -15,6 +16,11 @@ class LandscapeMathTests(unittest.TestCase):
         self.assertAlmostEqual(backdrop_height(220,50,bounds),backdrop_height(220.001,50,bounds),places=6)
         self.assertLess(backdrop_height(2000,2000,bounds),40)
 
-    def test_approved_camera_points_below_horizon(self):
-        m=[0.0]*16;m[6]=.8509977017896591;m[10]=.525169412236393
-        self.assertLess(top_ray_vertical({'matrix_world':m,'vertical_fov_deg':46}),-.1)
+    def test_top_ray_for_level_and_downward_cameras(self):
+        # The viewer looks along local -Z, with local +Y pointing up.
+        level = [1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1]
+        downward = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+        for matrix, expected in ((level, 0.5), (downward, -math.sqrt(3) / 2)):
+            with self.subTest(matrix=matrix):
+                camera = {"matrix_world": matrix, "vertical_fov_deg": 60}
+                self.assertAlmostEqual(top_ray_vertical(camera), expected)

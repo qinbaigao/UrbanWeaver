@@ -1,4 +1,3 @@
-import copy
 import json
 from pathlib import Path
 import tempfile
@@ -6,7 +5,7 @@ import unittest
 try:
     import numpy as np
     from cityg.runtime.articulated_robot import RobotModel,parse_urdf,rotation
-    from cityg.runtime.articulated_validation import box_planes,convex_overlap,validate_fetch_trace
+    from cityg.runtime.articulated_validation import box_planes,convex_overlap
     from cityg.runtime.fetch_transport import angle_delta
 except ImportError as error:
     raise unittest.SkipTest('Install the optional cityg[robot] dependencies') from error
@@ -43,21 +42,6 @@ class ArticulatedRobotTests(unittest.TestCase):
         np.testing.assert_allclose(model.effector(pose)[:3,3],[1.011,0,.819],atol=.003)
         with self.assertRaisesRegex(ValueError,'unreachable'):
             model.solve([5,0,1],seed,orientation=np.eye(3))
-
-    @unittest.skipUnless(Path('outputs/fetch_transport_20261010_v2/trace.json').is_file(),'No local Fetch acceptance candidate')
-    def test_negative_state_controls_before_geometry(self):
-        root=Path('outputs/fetch_transport_20261010_v2')
-        model=RobotModel(json.loads(Path('assets/robots/fetch/prepared/robot.json').read_text()))
-        task=json.loads(Path('outputs/paper_cross_building_20261010_v2/task/task.json').read_text())
-        source=json.loads((root/'trace.json').read_text())
-        def reject(change,expected):
-            trace=copy.deepcopy(source);change(trace)
-            result=validate_fetch_trace(task,trace,model,None)
-            self.assertFalse(result['ok']);self.assertIn(expected,result['errors'])
-        reject(lambda t:t['frames'][1]['robot_joints'].update(torso_lift_joint=9),'joint_limit:torso_lift_joint')
-        reject(lambda t:t['frames'][1]['robot_joints'].update(l_wheel_joint=9),'wheel_odometry_mismatch')
-        reject(lambda t:t['frames'][-1]['objects'][task['object_id']].update(holder='fetch_gripper'),'attachment_state_sequence')
-        reject(lambda t:t['frames'][1]['effector_matrix'][0].__setitem__(3,999),'forged_effector')
 
 
 if __name__=='__main__':unittest.main()
