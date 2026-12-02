@@ -1,4 +1,4 @@
-name: cityG
+name: urbanweaver
 channels:
   - conda-forge
 dependencies:

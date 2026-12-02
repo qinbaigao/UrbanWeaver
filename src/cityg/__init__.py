@@ -1,128 +1,36 @@
-"""CityG public package API."""
+"""Compatibility imports for programs written before the UrbanWeaver rename."""
 
-from cityg.assets import (
-    AssetProvider,
-    AssetRecord,
-    AssetRegistry,
-    AssetResolver,
-    MaterialLibrary,
-    MaterialRecord,
-)
-from cityg.asset_providers import (
-    AssetProviderError,
-    HunyuanAssetEndpoint,
-    HunyuanAssetProvider,
-)
-from cityg.closed_loop import (
-    ClosedLoopBudget,
-    ClosedLoopCoordinator,
-    ClosedLoopResult,
-    IssueRouter,
-)
-from cityg.pipeline import GenerationResult, GenerationPipeline
-from cityg.repair import PatchEngine, PatchOperation, WorldPatch
-from cityg.schemas import CCWP_SCHEMA_VERSION, City, CitySpec, WorldProgram
-from cityg.observation import AdaptiveObservationPlanner, ObservationPlan, ViewSpec
-from cityg.adaptive_review import aggregate_visual_reviews, route_visual_issues, run_adaptive_review
-from cityg.editing import (
-    BatchEditResult,
-    EditAgent,
-    EditPlanResult,
-    EditRunResult,
-    SceneReference,
-    resolve_scene,
-    rollback_scene,
-    run_batch_edit,
-    run_edit,
-)
-from cityg.subtree_transactions import (
-    SubtreeTransactionResult,
-    FloorSubtreePlanner,
-    BuildingSubtreePlanner,
-    UrbanSubgraphPlanner,
-    replace_subtree,
-)
-from cityg.outdoor_assets import (
-    OutdoorAssetAudit,
-    OutdoorAssetPackBuilder,
-    OutdoorAssetSlot,
-    default_outdoor_slots,
-    import_outdoor_asset,
-)
-from cityg.buildings import (
-    BuildingArchetype,
-    BuildingSelection,
-    BuildingSelectionContext,
-    BuildingSelector,
-    DEFAULT_BUILDING_CATALOG,
-)
-from cityg.naming import (
-    IDENTITY_SCHEMA_VERSION,
-    alias_index,
-    annotate_city_identities,
-    identity_for,
-    identity_registry,
-    resolve_alias,
-)
+from importlib import import_module
+from importlib.abc import Loader, MetaPathFinder
+from importlib.util import find_spec, spec_from_loader
+import sys
 
-__all__ = [
-    "CCWP_SCHEMA_VERSION",
-    "City",
-    "CitySpec",
-    "ClosedLoopBudget",
-    "ClosedLoopCoordinator",
-    "ClosedLoopResult",
-    "GenerationPipeline",
-    "GenerationResult",
-    "IssueRouter",
-    "PatchEngine",
-    "PatchOperation",
-    "WorldPatch",
-    "WorldProgram",
-    "AdaptiveObservationPlanner",
-    "ObservationPlan",
-    "ViewSpec",
-    "aggregate_visual_reviews",
-    "route_visual_issues",
-    "run_adaptive_review",
-    "EditAgent",
-    "BatchEditResult",
-    "EditPlanResult",
-    "EditRunResult",
-    "SceneReference",
-    "resolve_scene",
-    "run_edit",
-    "run_batch_edit",
-    "rollback_scene",
-    "SubtreeTransactionResult",
-    "FloorSubtreePlanner",
-    "BuildingSubtreePlanner",
-    "UrbanSubgraphPlanner",
-    "replace_subtree",
-    "AssetRecord",
-    "AssetRegistry",
-    "AssetProvider",
-    "AssetResolver",
-    "MaterialRecord",
-    "MaterialLibrary",
-    "AssetProviderError",
-    "HunyuanAssetEndpoint",
-    "HunyuanAssetProvider",
-    "OutdoorAssetAudit",
-    "OutdoorAssetPackBuilder",
-    "OutdoorAssetSlot",
-    "default_outdoor_slots",
-    "import_outdoor_asset",
-    "BuildingArchetype",
-    "BuildingSelection",
-    "BuildingSelectionContext",
-    "BuildingSelector",
-    "DEFAULT_BUILDING_CATALOG",
-    "IDENTITY_SCHEMA_VERSION",
-    "alias_index",
-    "annotate_city_identities",
-    "identity_for",
-    "identity_registry",
-    "resolve_alias",
-]
-__version__ = "0.2.0"
+from urbanweaver import *
+from urbanweaver import __all__, __version__
+
+
+class _LegacyModules(MetaPathFinder, Loader):
+    """Resolve old module names to the same modules and classes as the new API."""
+
+    def find_spec(self, fullname, path=None, target=None):
+        if not fullname.startswith("cityg.") or fullname == "cityg.__main__":
+            return None
+        current = find_spec("urbanweaver" + fullname[5:])
+        if current is None:
+            return None
+        return spec_from_loader(fullname, self, is_package=current.submodule_search_locations is not None)
+
+    def create_module(self, spec):
+        return None
+
+    def exec_module(self, module):
+        name = module.__name__
+        sys.modules[name] = import_module("urbanweaver" + name[5:])
+
+    def get_code(self, fullname):
+        # runpy uses this hook for invocations such as python -m cityg.cli.
+        current = find_spec("urbanweaver" + fullname[5:])
+        return current.loader.get_code(current.name)
+
+
+sys.meta_path.insert(0, _LegacyModules())

@@ -1,9 +1,9 @@
 from copy import deepcopy
 import unittest
 
-from cityg.geometry import GeometryCompiler
-from cityg.planning.floor_repartition import options, propose_floor, repartition_city, validate_repartition
-from cityg.planning.prototype_adaptation import room_candidates
+from urbanweaver.geometry import GeometryCompiler
+from urbanweaver.planning.floor_repartition import options, propose_floor, repartition_city, validate_repartition
+from urbanweaver.planning.prototype_adaptation import room_candidates
 import test_floor_repartition as fixtures
 
 

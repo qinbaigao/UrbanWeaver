@@ -4,7 +4,7 @@
 
 **From Streets to Rooms: Building Fine-Grained Urban Simulation Environments**
 
-UrbanWeaver 从一段文字需求出发，构建包含相连街道、建筑、楼层、房间和家具的城市。不同尺度的智能体交换空间约束，根据编译后的几何检查布局，并对指定范围进行修复。生成的城市可以导出为 OpenUSD，在随附的 Web Viewer 中查看，也可以继续用自然语言编辑。Python 包和命令行入口均使用 `cityg`。
+UrbanWeaver 从一段文字需求出发，构建包含相连街道、建筑、楼层、房间和家具的城市。不同尺度的智能体交换空间约束，根据编译后的几何检查布局，并对指定范围进行修复。生成的城市可以导出为 OpenUSD，在随附的 Web Viewer 中查看，也可以继续用自然语言编辑。Python 包和命令行入口均使用 `urbanweaver`。
 
 ![图 1：城市鸟瞰、两个配有移动机器人的精装房间、一层办公空间的剖视图，以及街道上的机器人作业。](docs/media/figure1.png)
 
@@ -14,10 +14,10 @@ UrbanWeaver 从一段文字需求出发，构建包含相连街道、建筑、�
 
 ```bash
 python -m pip install -e .
-python -m cityg generate --spec examples/residential_neighborhood.json \
+python -m urbanweaver generate --spec examples/residential_neighborhood.json \
   --output outputs/first_city --backend openusd
-python -m cityg validate outputs/first_city/city.json
-python -m cityg view outputs/first_city
+python -m urbanweaver validate outputs/first_city/city.json
+python -m urbanweaver view outputs/first_city
 ```
 
 这组命令可以在 CPU 上生成一个含 20 栋建筑的住宅区，并用随附的 Viewer 打开。要换成混合街区或高层城区，可以从 [examples](examples) 选择其他场景配置。
@@ -30,7 +30,7 @@ python -m cityg view outputs/first_city
 cp configs/full_pipeline.env configs/pipeline.local.env
 python -m pip install playwright pillow 'shapely>=2.1,<3'
 python -m playwright install chromium
-CITYG_CONFIG=configs/pipeline.local.env bash scripts/run_cityg_pipeline.sh \
+URBANWEAVER_CONFIG=configs/pipeline.local.env bash scripts/run_urbanweaver_pipeline.sh \
   "构建一个含十栋建筑的混合社区，包含相连的街道和一座小公园。在三栋建筑中共精细布置十个房间。" \
   outputs/mixed_district
 ```
@@ -51,7 +51,7 @@ python ../UrbanWeaver-Assets/install_assets.py --project .
 
 如果只需要草地、铺装等地表的 PBR 纹理，可通过 `python scripts/download_polyhaven_ground_materials.py` 下载。
 
-如需生成缺失资产，可设置 `ASSET_GENERATION_ENABLED=true` 并用 `ASSET_URL` 指向已有的 Hunyuan worker。如需在本机自动启动 worker，请先准备模型环境和 CUDA 扩展，设置 `ASSET_WORKER_AUTO_START=true`，并导出 `CITYG_ASSET_PYTHON`、`CITYG_HUNYUAN_REPO`、`CITYG_HUNYUAN_MODEL_ROOT` 和 `CITYG_HUNYUAN_T2I_MODEL`。通过流程配置中的 `ASSET_WORKER_GPU` 选择显卡。
+如需生成缺失资产，可设置 `ASSET_GENERATION_ENABLED=true` 并用 `ASSET_URL` 指向已有的 Hunyuan worker。如需在本机自动启动 worker，请先准备模型环境和 CUDA 扩展，设置 `ASSET_WORKER_AUTO_START=true`，并导出 `URBANWEAVER_ASSET_PYTHON`、`URBANWEAVER_HUNYUAN_REPO`、`URBANWEAVER_HUNYUAN_MODEL_ROOT` 和 `URBANWEAVER_HUNYUAN_T2I_MODEL`。通过流程配置中的 `ASSET_WORKER_GPU` 选择显卡。
 
 ## 使用生成结果
 

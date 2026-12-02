@@ -7,7 +7,7 @@ UrbanWeaver edits an existing scene and saves the result as a new version. Each 
 ## Edit a scene
 
 ```bash
-PYTHONPATH=src python -m cityg agent-edit \
+PYTHONPATH=src python -m urbanweaver agent-edit \
   --scene outputs/city_001 \
   --instruction "Change the facade of building_03 to a glass curtain wall." \
   --output outputs/city_001_edit_01
@@ -37,7 +37,7 @@ Structural transactions require the corresponding root entity. They rebuild the 
 ### Call a structural planner directly
 
 ```python
-from cityg.subtree_transactions import FloorSubtreePlanner, BuildingSubtreePlanner, UrbanSubgraphPlanner
+from urbanweaver.subtree_transactions import FloorSubtreePlanner, BuildingSubtreePlanner, UrbanSubgraphPlanner
 
 edited = FloorSubtreePlanner().replace(city, "building_000_floor_02", {"room_count": 12}).city
 edited = BuildingSubtreePlanner().replace(edited, "building_000", {"floor_count": 18}).city
@@ -49,7 +49,7 @@ A transaction returns `created_ids`, `removed_ids`, `replaced_ids`, validation r
 ### Request a visual review
 
 ```bash
-PYTHONPATH=src python -m cityg agent-edit \
+PYTHONPATH=src python -m urbanweaver agent-edit \
   --scene outputs/city_001 \
   --instruction "Inspect the facade of building_03 and fix obvious misalignment." \
   --output outputs/city_001_edit_02 \
@@ -81,7 +81,7 @@ If the input has a geometry manifest, local building, floor, room and furniture 
 Supply a JSON array of strings or a file with one instruction per line:
 
 ```bash
-PYTHONPATH=src python -m cityg batch-edit \
+PYTHONPATH=src python -m urbanweaver batch-edit \
   --scene outputs/city_001 \
   --instructions-file edits.txt \
   --output outputs/city_001_batch
@@ -90,7 +90,7 @@ PYTHONPATH=src python -m cityg batch-edit \
 Each step is saved under `steps/step_NN/`. The batch pauses on ambiguous references or unsupported structural operations. To restore the source recorded in `base_scene_ref.json`, run:
 
 ```bash
-PYTHONPATH=src python -m cityg rollback \
+PYTHONPATH=src python -m urbanweaver rollback \
   --scene outputs/city_001_edit_01 \
   --output outputs/city_001_rollback
 ```

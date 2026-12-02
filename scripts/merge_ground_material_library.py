@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bind the downloaded ground PBR pack to CityG material IDs.
+"""Bind the downloaded ground PBR pack to UrbanWeaver material IDs.
 
 This is intentionally a separate, repeatable curation step: replacing the
 Poly Haven pack or using a private equivalent only requires rerunning this

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render selected CityG observation views through the portable Viewer.
+"""Render selected UrbanWeaver observation views through the portable Viewer.
 
 Start a Viewer server first, then run:
   python scripts/render_observation_plan.py \

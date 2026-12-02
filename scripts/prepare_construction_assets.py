@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 import subprocess
 
-from cityg.asset_curation import _read_gltf, _write_glb, _canonicalize_document, _document_metrics
-from cityg.assets import AssetRecord, AssetRegistry
-from cityg.facade_runtime import _selected_bounds
+from urbanweaver.asset_curation import _read_gltf, _write_glb, _canonicalize_document, _document_metrics
+from urbanweaver.assets import AssetRecord, AssetRegistry
+from urbanweaver.facade_runtime import _selected_bounds
 
 ROOT=Path(__file__).resolve().parents[1]
 SPECS={

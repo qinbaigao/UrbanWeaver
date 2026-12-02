@@ -2,7 +2,7 @@ import math
 import random
 import unittest
 
-from cityg.planning import (
+from urbanweaver.planning import (
     BaselineCityPlanner,
     BuildingProfile,
     BuildingProgram,
@@ -17,9 +17,9 @@ from cityg.planning import (
     StreetAlignmentPlanner,
     UrbanProgram,
 )
-from cityg.schemas import CitySpec, Point2D, ZoneSpec
-from cityg.serialization import city_from_dict, to_primitive
-from cityg.validation import CityValidator
+from urbanweaver.schemas import CitySpec, Point2D, ZoneSpec
+from urbanweaver.serialization import city_from_dict, to_primitive
+from urbanweaver.validation import CityValidator
 
 
 class BaselinePlannerTests(unittest.TestCase):

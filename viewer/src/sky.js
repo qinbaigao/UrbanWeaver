@@ -112,7 +112,7 @@ export function skyAllowed(mode, daylight, profile, selected, presets) {
 }
 
 // RGBE images are stored top-to-bottom, flipped vertically on texture upload.
-// Three's equirectangular convention is Y-up; CityG's scene is Z-up.
+// Three's equirectangular convention is Y-up; UrbanWeaver's scene is Z-up.
 export function pixelDirection(x, y, width, height) {
   const longitude=((x+.5)/width-.5)*Math.PI*2;
   const latitude=(.5-(y+.5)/height)*Math.PI;

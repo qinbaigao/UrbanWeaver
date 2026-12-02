@@ -3,10 +3,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from cityg.planning import BaselineCityPlanner
-from cityg.schemas import CitySpec
-from cityg.serialization import save_json
-from cityg.viewer import (
+from urbanweaver.planning import BaselineCityPlanner
+from urbanweaver.schemas import CitySpec
+from urbanweaver.serialization import save_json
+from urbanweaver.viewer import (
     build_viewer_dataset,
     export_portable_viewer,
     viewer_static_dir,

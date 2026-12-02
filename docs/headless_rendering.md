@@ -2,14 +2,14 @@
 
 **English** | [简体中文](headless_rendering.zh-CN.md)
 
-CityG uses the Web Viewer itself as a lightweight render frontend. Playwright
+UrbanWeaver uses the Web Viewer itself as a lightweight render frontend. Playwright
 launches Chromium without a desktop session; `headless_capture.py` asks it to
 use SwiftShader, so this step does not require an RTX GPU or an Isaac Sim
 installation.
 
 Screenshot readiness is event-based rather than a fixed sleep. Every Viewer
 geometry refresh starts a new asset generation and exposes its pending GLB
-count through `window.citygObservation.waitForAssets`. Adaptive and standalone
+count through `window.urbanweaverObservation.waitForAssets`. Adaptive and standalone
 renderers capture the canvas only after all assets in the current generation
 were loaded or received an explicit fallback. `--wait-ms` is now only a short
 post-load visual settling interval; `render_observation_plan.py` separately
@@ -30,10 +30,10 @@ rebuild geometry, while hierarchy changes reuse already instantiated GLBs.
 `asset_load_status.json` records `render_profile`, `geometry_rebuild_count`,
 `visible_primitive_count`, and `cached` alongside the load barrier counters.
 
-## Recommended installation in `cityG`
+## Recommended installation in `urbanweaver`
 
 ```bash
-conda activate cityG
+conda activate urbanweaver
 python -m pip install playwright
 python -m playwright install chromium
 ```
@@ -54,26 +54,26 @@ This may require administrator privileges. Without administrator privileges,
 install the Python package and browser only, then ask an administrator to add
 the missing Linux libraries.
 
-## Capture a CityG scene
+## Capture a UrbanWeaver scene
 
 For a single screenshot, use the following two-terminal workflow. For the
-complete adaptive visual loop, prefer `cityg adaptive-review` below; it starts
+complete adaptive visual loop, prefer `urbanweaver adaptive-review` below; it starts
 and stops its own Viewer servers and renders both the pre-review and local
 post-review plans.
 
 Terminal A:
 
 ```bash
-conda activate cityG
+conda activate urbanweaver
 # Run from the UrbanWeaver repository root.
-PYTHONPATH=src python -m cityg view outputs/mixed_district/final/openusd \
+PYTHONPATH=src python -m urbanweaver view outputs/mixed_district/final/openusd \
   --host 127.0.0.1 --port 5187 --no-browser
 ```
 
 Terminal B:
 
 ```bash
-conda activate cityG
+conda activate urbanweaver
 # Run from the UrbanWeaver repository root.
 python scripts/headless_capture.py \
   --url http://127.0.0.1:5187 \
@@ -87,7 +87,7 @@ Choose `--quality-profile presentation` for a high-quality still or `interactive
 Then submit the image to the optional VLM gate:
 
 ```bash
-PYTHONPATH=src python -m cityg visual-review \
+PYTHONPATH=src python -m urbanweaver visual-review \
   outputs/mixed_district/visual_review/view.png \
   --output outputs/mixed_district/visual_review/report.json
 ```
@@ -95,7 +95,7 @@ PYTHONPATH=src python -m cityg visual-review \
 ## Complete adaptive review
 
 ```bash
-PYTHONPATH=src python -m cityg adaptive-review \
+PYTHONPATH=src python -m urbanweaver adaptive-review \
   outputs/mixed_district/final/openusd \
   --output outputs/adaptive_review_run \
   --base-url http://127.0.0.1:8000/v1 \

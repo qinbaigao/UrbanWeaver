@@ -4,16 +4,16 @@ import unittest
 from types import SimpleNamespace
 from pathlib import Path
 
-from cityg.agents import HierarchicalPlanningAgent, RepairAgent, RequirementAgent
-from cityg.closed_loop import (
+from urbanweaver.agents import HierarchicalPlanningAgent, RepairAgent, RequirementAgent
+from urbanweaver.closed_loop import (
     ClosedLoopBudget,
     ClosedLoopCoordinator,
     IssueRouter,
 )
-from cityg.schemas import CitySpec
-from cityg.serialization import to_primitive
-from cityg.services import ManifestBackend, OpenUSDBackend
-from cityg.validation import ValidationReport
+from urbanweaver.schemas import CitySpec
+from urbanweaver.serialization import to_primitive
+from urbanweaver.services import ManifestBackend, OpenUSDBackend
+from urbanweaver.validation import ValidationReport
 
 
 def disconnect_first_entrance(city):
@@ -184,10 +184,10 @@ class IssueRouterTests(unittest.TestCase):
 class ClosedLoopCoordinatorTests(unittest.TestCase):
     def test_urban_capacity_failure_is_replan_with_separate_evidence(self):
         from unittest.mock import patch
-        from cityg.urban_requirements import UrbanPlanningConflict
+        from urbanweaver.urban_requirements import UrbanPlanningConflict
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary)
-            with patch('cityg.closed_loop.ProgrammedCityPlanner.plan',
+            with patch('urbanweaver.closed_loop.ProgrammedCityPlanner.plan',
                        side_effect=UrbanPlanningConflict('capacity conflict', {'attempts': []})):
                 result = coordinator(FakeService(responses())).run('build a city', output)
             self.assertEqual(result.run.status, 'replan_required')
@@ -195,14 +195,14 @@ class ClosedLoopCoordinatorTests(unittest.TestCase):
             self.assertFalse((output/'failures'/'interior_requirements.json').exists())
 
     def test_cli_defaults_to_unlimited_total_tokens(self):
-        from cityg.cli import _parser
+        from urbanweaver.cli import _parser
         args = _parser().parse_args([
             "agent-build", "--requirement", "test city", "--output", "unused"])
         self.assertEqual(args.max_total_tokens, 0)
         self.assertEqual(args.max_tokens, 6144)
 
     def test_stagnant_repair_stops_without_token_quota(self):
-        from cityg.repair import WorldPatch
+        from urbanweaver.repair import WorldPatch
         from unittest.mock import Mock
 
         pipeline = coordinator(FakeService(responses()), candidate_transform=lambda city:

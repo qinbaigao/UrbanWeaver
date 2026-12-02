@@ -1,4 +1,4 @@
-name: cityg-assets
+name: urbanweaver-assets
 channels:
   - pytorch
   - nvidia

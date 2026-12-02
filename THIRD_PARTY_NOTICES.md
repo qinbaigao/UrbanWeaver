@@ -8,11 +8,11 @@ Name: Three.js
 Category: code
 Version: 0.179.1
 Upstream URL: https://github.com/mrdoob/three.js
-Local paths: viewer/package.json, src/cityg/viewer_static/assets/
+Local paths: viewer/package.json, src/urbanweaver/viewer_static/assets/
 License and URL: MIT, https://github.com/mrdoob/three.js/blob/r179/LICENSE
 Copyright/attribution: Copyright 2010-2025 three.js authors
 Redistribution allowed: yes
-Modifications: bundled and minified by Vite; CityG imports OrbitControls
+Modifications: bundled and minified by Vite; UrbanWeaver imports OrbitControls
 Acquisition and checksum: pinned by viewer/package-lock.json
 Notes: The complete MIT license text is retained below.
 
@@ -63,7 +63,7 @@ Acquisition and checksum:
 Notes:
 ```
 
-Resources that cannot legally be redistributed must not be committed. CityG may
+Resources that cannot legally be redistributed must not be committed. UrbanWeaver may
 instead provide an acquisition/conversion script that requires users to accept the
 upstream terms themselves.
 
@@ -75,7 +75,7 @@ Version: 0.5.9
 Upstream URL: https://github.com/NVIDIA-Omniverse/PhysX
 Local paths: requirements/ovphysx.txt, environments/ovphysx.yml
 License: LicenseRef-NVIDIA-Omniverse as published in the PyPI package metadata
-Redistribution allowed: not evaluated; no wheel or source is redistributed by CityG
+Redistribution allowed: not evaluated; no wheel or source is redistributed by UrbanWeaver
 Notes: pre-release; installed separately by the user for Gate G2
 
 Name: ovstage
@@ -84,16 +84,16 @@ Version: 0.1.0.346039
 Upstream URL: https://github.com/NVIDIA-Omniverse/ovstage
 Local paths: requirements/ovphysx.txt, environments/ovphysx.yml
 License: NVIDIA Proprietary Software as published in the PyPI package metadata
-Redistribution allowed: no CityG redistribution
+Redistribution allowed: no UrbanWeaver redistribution
 Notes: exact transitive version required by ovphysx 0.5.9
 
 Name: Tencent Hunyuan3D-2
 Category: code and model (optional local integration; not redistributed)
 Version: reference package 2.0.2; locally supplied checkpoints
 Upstream URL: https://github.com/Tencent-Hunyuan/Hunyuan3D-2
-Local paths: environments/hunyuan-assets.yml, src/cityg/hunyuan_asset_service.py
+Local paths: environments/hunyuan-assets.yml, src/urbanweaver/hunyuan_asset_service.py
 License: Tencent Hunyuan 3D 2.0 Community License Agreement
-Redistribution allowed: conditional; CityG redistributes neither source nor weights
+Redistribution allowed: conditional; UrbanWeaver redistributes neither source nor weights
 Notes: users must obtain the implementation and weights themselves, accept the
 upstream license, and observe its territorial, use, notice, and commercial terms.
 Generated records retain the model license identifier and generated-content flag.
@@ -114,9 +114,9 @@ Name: HunyuanDiT-v1.1-Diffusers-Distilled
 Category: model (optional local integration; not redistributed)
 Version: v1.1 distilled Diffusers checkpoint
 Upstream URL: https://huggingface.co/Tencent-Hunyuan/HunyuanDiT-v1.1-Diffusers-Distilled
-Local paths: environments/hunyuan-assets.yml, src/cityg/hunyuan_asset_service.py
+Local paths: environments/hunyuan-assets.yml, src/urbanweaver/hunyuan_asset_service.py
 License: Tencent Hunyuan Community License as identified by the model card
-Redistribution allowed: conditional; CityG redistributes no weights
+Redistribution allowed: conditional; UrbanWeaver redistributes no weights
 Notes: used only to produce an isolated reference image before image-to-3D.
 
 Name: Exterior Aircon Unit (clean and rusted variants)

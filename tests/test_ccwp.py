@@ -1,11 +1,11 @@
 import unittest
 
-from cityg.ccwp import DependencyGraph
-from cityg.migration import LEGACY_SCHEMA_VERSION
-from cityg.planning import BaselineCityPlanner
-from cityg.schemas import CCWP_SCHEMA_VERSION, CitySpec
-from cityg.serialization import city_from_dict, to_primitive
-from cityg.validation import CityValidator
+from urbanweaver.ccwp import DependencyGraph
+from urbanweaver.migration import LEGACY_SCHEMA_VERSION
+from urbanweaver.planning import BaselineCityPlanner
+from urbanweaver.schemas import CCWP_SCHEMA_VERSION, CitySpec
+from urbanweaver.serialization import city_from_dict, to_primitive
+from urbanweaver.validation import CityValidator
 
 
 class CCWPTests(unittest.TestCase):
@@ -58,7 +58,7 @@ class CCWPTests(unittest.TestCase):
     def test_future_manifest_version_is_rejected(self):
         data = to_primitive(self.city)
         data["schema_version"] = "99.0.0"
-        with self.assertRaisesRegex(ValueError, "Unsupported CityG schema"):
+        with self.assertRaisesRegex(ValueError, "Unsupported UrbanWeaver schema"):
             city_from_dict(data)
 
 

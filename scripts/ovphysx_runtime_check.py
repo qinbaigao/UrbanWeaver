@@ -1,7 +1,7 @@
-"""Validate a compiled CityG OpenUSD package with ovphysx in CPU-only mode.
+"""Validate a compiled UrbanWeaver OpenUSD package with ovphysx in CPU-only mode.
 
-Run this script in the separate ``cityg-ovphysx`` environment. It never imports
-ovphysx from CityG core and calls ``PhysX.set_cpu_mode(True)`` before creating an
+Run this script in the separate ``urbanweaver-ovphysx`` environment. It never imports
+ovphysx from UrbanWeaver core and calls ``PhysX.set_cpu_mode(True)`` before creating an
 instance, so no CUDA driver or RTX GPU is required.
 """
 
@@ -22,7 +22,7 @@ EXPECTED_OVPHYSX_VERSION = "0.5.9"
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Validate CityG with ovphysx CPU")
+    parser = argparse.ArgumentParser(description="Validate UrbanWeaver with ovphysx CPU")
     parser.add_argument("stage", type=Path, help="Path to the root city.usda layer")
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--physics-steps", type=int, default=600)
@@ -194,7 +194,7 @@ def main(argv: list[str] | None = None) -> int:
         # never initializes CUDA, even when an NVIDIA GPU/driver is present.
         PhysX.set_cpu_mode(True)
         physx = PhysX()
-        stage = ovstage.Stage("cityg-ovphysx-cpu-check")
+        stage = ovstage.Stage("urbanweaver-ovphysx-cpu-check")
         if not ovstage.population.available():
             raise RuntimeError("ovstage population bridge is unavailable")
 

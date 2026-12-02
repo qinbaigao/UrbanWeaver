@@ -7,9 +7,9 @@ import argparse
 import json
 from pathlib import Path
 import shutil
-from cityg.viewer import viewer_static_dir
-from cityg.viewer_lod import collect_viewer_lods
-from cityg.viewer_sky import collect_viewer_skies
+from urbanweaver.viewer import viewer_static_dir
+from urbanweaver.viewer_lod import collect_viewer_lods
+from urbanweaver.viewer_sky import collect_viewer_skies
 
 
 def update(root, *, frontend_only=False):

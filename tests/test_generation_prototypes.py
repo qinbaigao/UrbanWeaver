@@ -5,16 +5,16 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from cityg.agents import RequirementAgent
-from cityg.agents.prototype_selection import select_reference
-from cityg.assets import AssetRecord, AssetRegistry
-from cityg.geometry import GeometryCompiler
-from cityg.planning.baseline import BaselineCityPlanner
-from cityg.planning.generation_prototypes import GenerationPrototypes, DeferredFurniture, load_options
-from cityg.planning.floor_repartition import repartition_city
-from cityg.requirement_ledger import create_ledger, evaluate_ledger
-from cityg.schemas import CitySpec
-from cityg.ccwp import build_world_program
+from urbanweaver.agents import RequirementAgent
+from urbanweaver.agents.prototype_selection import select_reference
+from urbanweaver.assets import AssetRecord, AssetRegistry
+from urbanweaver.geometry import GeometryCompiler
+from urbanweaver.planning.baseline import BaselineCityPlanner
+from urbanweaver.planning.generation_prototypes import GenerationPrototypes, DeferredFurniture, load_options
+from urbanweaver.planning.floor_repartition import repartition_city
+from urbanweaver.requirement_ledger import create_ledger, evaluate_ledger
+from urbanweaver.schemas import CitySpec
+from urbanweaver.ccwp import build_world_program
 import test_closed_loop as closed
 import test_floor_repartition as fixtures
 
@@ -39,7 +39,7 @@ def offline_responses():
                'highrise_ratio': 0., 'landmark_count': 0, 'landmark_functions': [], 'skyline_strength': .7}
     building = {'profiles': [{'function': fn, 'floor_policy': 'midpoint', 'entrance_side': 'west',
                               'prototype_id': proto} for fn, proto, _ in functions]}
-    from cityg.buildings import DEFAULT_BUILDING_CATALOG
+    from urbanweaver.buildings import DEFAULT_BUILDING_CATALOG
     for profile in building['profiles']:
         profile['archetype_palette'] = [r.archetype_id for r in DEFAULT_BUILDING_CATALOG
                                         if r.massing_style == 'bar' and not r.highrise_only
@@ -70,8 +70,8 @@ class GenerationPrototypeTests(unittest.TestCase):
             with self.assertRaises(ValueError): load_options(p)
 
     def test_detached_resources_rebind_facade_runtime_too(self):
-        from cityg.facade_runtime import FacadeAssetRuntime
-        from cityg.facade_assets import FacadeAssetIndex
+        from urbanweaver.facade_runtime import FacadeAssetRuntime
+        from urbanweaver.facade_assets import FacadeAssetIndex
         registry=AssetRegistry()
         facade=FacadeAssetRuntime(FacadeAssetIndex({'schema_version':'cityg.facade_asset_annotations.v1','assets':[]}),registry,project_root=ROOT)
         compiler=GeometryCompiler(asset_registry=registry,facade_asset_runtime=facade)
@@ -82,7 +82,7 @@ class GenerationPrototypeTests(unittest.TestCase):
 
     def test_optional_decoration_requires_verified_mesh(self):
         from hashlib import sha256
-        from cityg.planning.prototype_decor_assets import add_review_decorations
+        from urbanweaver.planning.prototype_decor_assets import add_review_decorations
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -165,10 +165,10 @@ class GenerationPrototypeTests(unittest.TestCase):
             self.assertEqual(result.city.metadata['urban_layout_prototype']['mode'], 'reference_conditioned_planning')
 
     def test_empty_asset_registry_reports_partial_furnishing(self):
-        from cityg.agents import HierarchicalPlanningAgent, RepairAgent
-        from cityg.closed_loop import ClosedLoopCoordinator
-        from cityg.services import OpenUSDBackend
-        from cityg.serialization import save_json
+        from urbanweaver.agents import HierarchicalPlanningAgent, RepairAgent
+        from urbanweaver.closed_loop import ClosedLoopCoordinator
+        from urbanweaver.services import OpenUSDBackend
+        from urbanweaver.serialization import save_json
         registry = AssetRegistry()
         service = closed.FakeService(offline_responses())
         opt = deepcopy(self.options)
@@ -190,9 +190,9 @@ class GenerationPrototypeTests(unittest.TestCase):
             self.assertTrue((Path(folder)/'final/city.json').is_file())
 
     def test_no_supported_interior_scope_stops_before_export(self):
-        from cityg.agents import HierarchicalPlanningAgent, RepairAgent
-        from cityg.closed_loop import ClosedLoopCoordinator
-        from cityg.services import OpenUSDBackend
+        from urbanweaver.agents import HierarchicalPlanningAgent, RepairAgent
+        from urbanweaver.closed_loop import ClosedLoopCoordinator
+        from urbanweaver.services import OpenUSDBackend
         registry=AssetRegistry(ROOT/'assets/asset_registry.json')
         service=closed.FakeService(offline_responses())
         backend=OpenUSDBackend(GeometryCompiler(asset_registry=registry))
@@ -203,7 +203,7 @@ class GenerationPrototypeTests(unittest.TestCase):
             return {},{}, {'target_buildings':{},'rejected':[{'building_id':b.id,
                 'reason':'no_street_frontage_for_supported_circulation_axis'} for b in city.iter_buildings()]}
         with tempfile.TemporaryDirectory() as folder, patch(
-                'cityg.planning.interior_capability.reserve_interiors',side_effect=unsupported), patch.object(backend,'compile') as compile:
+                'urbanweaver.planning.interior_capability.reserve_interiors',side_effect=unsupported), patch.object(backend,'compile') as compile:
             result=runner.run('10 buildings and detailed interiors',folder)
             self.assertEqual(result.run.status,'replan_required')
             self.assertEqual(result.run.stage,'interior_capability')
@@ -218,7 +218,7 @@ class GenerationPrototypeTests(unittest.TestCase):
             floor.objects.clear()
             for room in floor.rooms: room.object_ids.clear()
         city.world_program = build_world_program(city, producer='test_unfurnished', seed=None)
-        with patch('cityg.planning.generation_prototypes.adapt_city_rooms', return_value=(city, {
+        with patch('urbanweaver.planning.generation_prototypes.adapt_city_rooms', return_value=(city, {
                 'summary': {}, 'rooms': []})):
             result, report = self.runtime.populate(city, None, GeometryCompiler(), preserve_partition=True)
         self.assertFalse(report['floor_repartition']['enabled'])
@@ -239,7 +239,7 @@ class GenerationPrototypeTests(unittest.TestCase):
         from types import SimpleNamespace
         options = deepcopy(self.options)
         service = closed.FakeService([{'prototype_id': 'none', 'reason': 'no reference'}, *closed.responses()])
-        from cityg.services import OpenUSDBackend
+        from urbanweaver.services import OpenUSDBackend
         runtime_report = {'status': 'no_compatible_rooms', 'summary': {'accepted_rooms': 0}, 'rooms': []}
         with tempfile.TemporaryDirectory() as folder, \
              patch.object(GenerationPrototypes, 'prepare_resources', return_value=AssetRegistry()), \

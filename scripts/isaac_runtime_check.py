@@ -1,6 +1,6 @@
-"""Isaac Sim 6.0.1 headless validation for a compiled CityG USDA package.
+"""Isaac Sim 6.0.1 headless validation for a compiled UrbanWeaver USDA package.
 
-Run this script with Isaac Sim's Python 3.12 environment, not CityG's core Python:
+Run this script with Isaac Sim's Python 3.12 environment, not UrbanWeaver's core Python:
 
     /path/to/isaacsim/python.sh scripts/isaac_runtime_check.py \
         outputs/isaac_candidate/usd/city.usda \
@@ -20,7 +20,7 @@ from pathlib import Path
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Validate CityG in Isaac Sim")
+    parser = argparse.ArgumentParser(description="Validate UrbanWeaver in Isaac Sim")
     parser.add_argument("stage", type=Path)
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument(

@@ -154,5 +154,5 @@ export function installTaskReplay(host) {
       camera_mode:el('[data-camera]').value,following:el('[data-follow]').checked,camera:host.cameraState?.(),
       robot:articulated?{name:'Fetch',loaded:true,links:articulated.linkCount,meshes:articulated.meshCount,effector_position:articulated.effectorPosition()}:null,
       frame:bundle?frameAt(bundle.trace.frames,seconds):null})};
-  window.citygTaskReplay=api;return api;
+  window.urbanweaverTaskReplay=window.citygTaskReplay=api;return api;
 }

@@ -1,13 +1,13 @@
-# CityG 场景编辑模式
+# UrbanWeaver 场景编辑模式
 
 [English](editing.md) | **简体中文**
 
-CityG 的编辑模式在已有场景上执行可追踪、可验证、可回滚的修改。原始场景默认只读，编辑结果写入新的版本目录。
+UrbanWeaver 的编辑模式在已有场景上执行可追踪、可验证、可回滚的修改。原始场景默认只读，编辑结果写入新的版本目录。
 
 ## 命令
 
 ```bash
-PYTHONPATH=src python -m cityg agent-edit \
+PYTHONPATH=src python -m urbanweaver agent-edit \
   --scene outputs/city_001 \
   --instruction "将 building_03 的外立面改成玻璃幕墙" \
   --output outputs/city_001_edit_01
@@ -66,7 +66,7 @@ VLM 房间局部修复同时支持设计局部组 ID 和实际物体记录证明
 低层 API 也可以直接使用：
 
 ```python
-from cityg.subtree_transactions import FloorSubtreePlanner, BuildingSubtreePlanner, UrbanSubgraphPlanner
+from urbanweaver.subtree_transactions import FloorSubtreePlanner, BuildingSubtreePlanner, UrbanSubgraphPlanner
 
 edited = FloorSubtreePlanner().replace(city, "building_000_floor_02", {"room_count": 12}).city
 edited = BuildingSubtreePlanner().replace(edited, "building_000", {"floor_count": 18}).city
@@ -80,7 +80,7 @@ edited = UrbanSubgraphPlanner().replace(edited, "district_00", {"function": "com
 编辑后可选运行 VLM 复查：
 
 ```bash
-PYTHONPATH=src python -m cityg agent-edit \
+PYTHONPATH=src python -m urbanweaver agent-edit \
   --scene outputs/city_001 \
   --instruction "检查 building_03 的外立面并修复明显错位" \
   --output outputs/city_001_edit_02 \
@@ -115,7 +115,7 @@ city_001_edit_01/
 批量文件可以是 JSON 字符串数组，也可以是每行一条指令：
 
 ```bash
-PYTHONPATH=src python -m cityg batch-edit \
+PYTHONPATH=src python -m urbanweaver batch-edit \
   --scene outputs/city_001 \
   --instructions-file edits.txt \
   --output outputs/city_001_batch
@@ -126,7 +126,7 @@ PYTHONPATH=src python -m cityg batch-edit \
 从编辑版本恢复到其 `base_scene_ref.json` 记录的源场景：
 
 ```bash
-PYTHONPATH=src python -m cityg rollback \
+PYTHONPATH=src python -m urbanweaver rollback \
   --scene outputs/city_001_edit_01 \
   --output outputs/city_001_rollback
 ```

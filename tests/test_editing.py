@@ -3,12 +3,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from cityg.editing import EditAgent, resolve_scene, rollback_scene, run_batch_edit, run_edit
-from cityg.planning import BaselineCityPlanner
-from cityg.schemas import CitySpec
-from cityg.serialization import load_city, save_json
-from cityg.ccwp import build_world_program
-from cityg.naming import identity_for
+from urbanweaver.editing import EditAgent, resolve_scene, rollback_scene, run_batch_edit, run_edit
+from urbanweaver.planning import BaselineCityPlanner
+from urbanweaver.schemas import CitySpec
+from urbanweaver.serialization import load_city, save_json
+from urbanweaver.ccwp import build_world_program
+from urbanweaver.naming import identity_for
 
 
 class _FakeService:
@@ -38,7 +38,7 @@ def _city():
 
 class EditingTests(unittest.TestCase):
     def test_failed_model_attempts_are_saved_without_publication(self):
-        from cityg.agents import AgentGenerationError
+        from urbanweaver.agents import AgentGenerationError
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);source=save_json(_city(),root/'city.json');before=source.read_bytes()
             with self.assertRaises(AgentGenerationError):
@@ -54,7 +54,7 @@ class EditingTests(unittest.TestCase):
 
     def test_material_alias_preserves_all_other_metadata_and_scene(self):
         from copy import deepcopy
-        from cityg.editing import apply_edit_plan
+        from urbanweaver.editing import apply_edit_plan
         city=_city();building=next(city.iter_buildings())
         building.metadata['appearance_plan'].update(material_family='brick',custom_intent='preserve')
         city.world_program=build_world_program(city,producer='test',seed=12)
@@ -109,7 +109,7 @@ class EditingTests(unittest.TestCase):
         self.assertEqual(json.loads(result.operations[0]['value_json']), 'New name')
 
     def test_edit_branches_memory_without_mutating_previous_version(self):
-        from cityg.memory import MemoryStore, MemoryRecord
+        from urbanweaver.memory import MemoryStore, MemoryRecord
         city = _city(); building = next(city.iter_buildings())
         payload = {'status': 'apply', 'reason': 'rename', 'clarification': '',
             'targets': [{'description': building.id, 'resolved_ids': [building.id], 'confidence': 1}],
@@ -156,7 +156,7 @@ class EditingTests(unittest.TestCase):
             'visual_checks': []}
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); source = save_json(city, root/'city.json'); before = source.read_bytes()
-            with patch('cityg.editing.OpenUSDBackend.compile', side_effect=RuntimeError('injected compiler failure')):
+            with patch('urbanweaver.editing.OpenUSDBackend.compile', side_effect=RuntimeError('injected compiler failure')):
                 with self.assertRaises(RuntimeError):
                     run_edit(source, '标记 building_000', root/'edited', _FakeService(payload), no_viewer=True)
             self.assertFalse((root/'edited').exists())
@@ -164,7 +164,7 @@ class EditingTests(unittest.TestCase):
             self.assertEqual(len(list(root.glob('.edited.pending-*/publication_failure.json'))), 1)
 
     def test_source_change_during_model_call_rejects_publication(self):
-        from cityg.repair import PatchRejected
+        from urbanweaver.repair import PatchRejected
         city = _city(); building = next(city.iter_buildings())
         payload = {'status': 'apply', 'reason': 'tag', 'clarification': '',
             'targets': [{'description': building.id, 'resolved_ids': [building.id], 'confidence': 1.0}],

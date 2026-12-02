@@ -4,7 +4,7 @@
 
 **From Streets to Rooms: Building Fine-Grained Urban Simulation Environments**
 
-UrbanWeaver turns a text brief into a city with connected streets, buildings, floors, rooms and furniture. Its agents exchange spatial constraints across scales, check candidate layouts against the compiled geometry, and can revise a bounded part of a scene. You can export the result to OpenUSD, explore it in the bundled Web Viewer, or edit an existing city. The Python package and CLI are named `cityg`.
+UrbanWeaver turns a text brief into a city with connected streets, buildings, floors, rooms and furniture. Its agents exchange spatial constraints across scales, check candidate layouts against the compiled geometry, and can revise a bounded part of a scene. You can export the result to OpenUSD, explore it in the bundled Web Viewer, or edit an existing city. The Python package and CLI are named `urbanweaver`.
 
 ![Figure 1. A city overview, two furnished rooms with mobile robots, an office floor plan and street-level interaction.](docs/media/figure1.png)
 
@@ -14,10 +14,10 @@ From the repository root in a Python 3.10 or 3.11 environment, run:
 
 ```bash
 python -m pip install -e .
-python -m cityg generate --spec examples/residential_neighborhood.json \
+python -m urbanweaver generate --spec examples/residential_neighborhood.json \
   --output outputs/first_city --backend openusd
-python -m cityg validate outputs/first_city/city.json
-python -m cityg view outputs/first_city
+python -m urbanweaver validate outputs/first_city/city.json
+python -m urbanweaver view outputs/first_city
 ```
 
 This CPU example generates a 20-building neighborhood and opens the prebuilt Viewer. For a mixed district or a high-rise district, choose another scene specification in [examples](examples).
@@ -30,7 +30,7 @@ Start an OpenAI-compatible multimodal model server, set the model name and endpo
 cp configs/full_pipeline.env configs/pipeline.local.env
 python -m pip install playwright pillow 'shapely>=2.1,<3'
 python -m playwright install chromium
-CITYG_CONFIG=configs/pipeline.local.env bash scripts/run_cityg_pipeline.sh \
+URBANWEAVER_CONFIG=configs/pipeline.local.env bash scripts/run_urbanweaver_pipeline.sh \
   "Build a mixed district with ten buildings, connected streets, and a small park. Furnish ten rooms across three buildings." \
   outputs/mixed_district
 ```
@@ -51,7 +51,7 @@ The installer registers the downloaded assets for the generation pipeline. If a 
 
 If you only need ground textures for grass and paving, run `python scripts/download_polyhaven_ground_materials.py`.
 
-To enable missing-asset generation, configure an existing Hunyuan worker with `ASSET_GENERATION_ENABLED=true` and `ASSET_URL`. To start a worker locally, prepare its model environment and CUDA extensions, set `ASSET_WORKER_AUTO_START=true`, and export `CITYG_ASSET_PYTHON`, `CITYG_HUNYUAN_REPO`, `CITYG_HUNYUAN_MODEL_ROOT` and `CITYG_HUNYUAN_T2I_MODEL`. The worker GPU is selected by `ASSET_WORKER_GPU` in the pipeline configuration.
+To enable missing-asset generation, configure an existing Hunyuan worker with `ASSET_GENERATION_ENABLED=true` and `ASSET_URL`. To start a worker locally, prepare its model environment and CUDA extensions, set `ASSET_WORKER_AUTO_START=true`, and export `URBANWEAVER_ASSET_PYTHON`, `URBANWEAVER_HUNYUAN_REPO`, `URBANWEAVER_HUNYUAN_MODEL_ROOT` and `URBANWEAVER_HUNYUAN_T2I_MODEL`. The worker GPU is selected by `ASSET_WORKER_GPU` in the pipeline configuration.
 
 ## Working with the result
 

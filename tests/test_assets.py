@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from cityg.assets import (
+from urbanweaver.assets import (
     AssetRecord,
     AssetRegistry,
     AssetResolver,
@@ -11,11 +11,11 @@ from cityg.assets import (
     MaterialRecord,
     choose_asset_variant,
 )
-from cityg.geometry import GeometryCompiler
-from cityg.planning import BaselineCityPlanner
-from cityg.planning.interiors import FloorDetailAgent
-from cityg.schemas import CitySpec, ZoneSpec
-from cityg.usd import UsdaWriter
+from urbanweaver.geometry import GeometryCompiler
+from urbanweaver.planning import BaselineCityPlanner
+from urbanweaver.planning.interiors import FloorDetailAgent
+from urbanweaver.schemas import CitySpec, ZoneSpec
+from urbanweaver.usd import UsdaWriter
 
 
 class AssetRegistryTests(unittest.TestCase):

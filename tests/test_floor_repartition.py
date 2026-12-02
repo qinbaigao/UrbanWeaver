@@ -4,11 +4,11 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from cityg.geometry import GeometryCompiler
-from cityg.planning.floor_prototypes import FloorPrototypeLibrary
-from cityg.planning.floor_prototype_lab import make_floor_lab
-from cityg.planning.floor_repartition import options, propose_floor, validate_repartition, repartition_city
-from cityg.schemas import Room, Door, Point2D, Bounds2D
+from urbanweaver.geometry import GeometryCompiler
+from urbanweaver.planning.floor_prototypes import FloorPrototypeLibrary
+from urbanweaver.planning.floor_prototype_lab import make_floor_lab
+from urbanweaver.planning.floor_repartition import options, propose_floor, validate_repartition, repartition_city
+from urbanweaver.schemas import Room, Door, Point2D, Bounds2D
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -101,7 +101,7 @@ class FloorRepartitionTests(unittest.TestCase):
     def test_post_compile_lock_failure_rolls_back(self):
         city, _, _ = self.fixture(); city.metadata['interior_scope'] = {'building_levels': {}}
         old = deepcopy(city)
-        with patch('cityg.planning.floor_repartition._compiled_locks', side_effect=[{'old':1}, {'changed':1}]):
+        with patch('urbanweaver.planning.floor_repartition._compiled_locks', side_effect=[{'old':1}, {'changed':1}]):
             result, report = repartition_city(city, self.lib, GeometryCompiler(), {'enabled':True,'levels':[0]})
         self.assertEqual(result, old); self.assertEqual(report['accepted'], [])
         self.assertIn('geometry changed', report['attempts'][0]['reason'])
@@ -123,8 +123,8 @@ class FloorRepartitionTests(unittest.TestCase):
         self.assertEqual(report['accepted'][0]['access_scope_added_levels'], [0,1])
 
     def test_compiled_core_blocking_new_door_is_rejected(self):
-        from cityg.planning.floor_repartition import _check_compiled_access
-        from cityg.geometry.model import GeometryScene, GeometryPrimitive, Vec3
+        from urbanweaver.planning.floor_repartition import _check_compiled_access
+        from urbanweaver.geometry.model import GeometryScene, GeometryPrimitive, Vec3
         _, b, f = self.fixture(); new, _ = propose_floor(b, f, self.lib, options({}))
         door = next(d for d in new.doors if d.id not in {v.id for v in f.doors})
         corridor = f.rooms[0].bounds; y = door.position.y

@@ -4,13 +4,13 @@ import unittest
 from copy import deepcopy
 from dataclasses import replace
 
-from cityg.planning.interiors import FloorDetailAgent, FurnishingProgram, ASSET_CATALOG
-from cityg.planning.room_design import RoomDesign
-from cityg.planning.room_groups import place_room_design, RoomDesignInfeasible
-from cityg.planning.room_constraints import (wall_contact, wall_segments, use_envelopes,
+from urbanweaver.planning.interiors import FloorDetailAgent, FurnishingProgram, ASSET_CATALOG
+from urbanweaver.planning.room_design import RoomDesign
+from urbanweaver.planning.room_groups import place_room_design, RoomDesignInfeasible
+from urbanweaver.planning.room_constraints import (wall_contact, wall_segments, use_envelopes,
     group_relation_cost, circulation_check, direction)
-from cityg.schemas import Bounds2D, Room, Floor, Door, Point2D, InteriorObject
-from cityg.refinement.room import RoomProgramAgent
+from urbanweaver.schemas import Bounds2D, Room, Floor, Door, Point2D, InteriorObject
+from urbanweaver.refinement.room import RoomProgramAgent
 
 
 def design(*categories):
@@ -142,14 +142,14 @@ class RoomConstraintsTests(unittest.TestCase):
         with self.assertRaises(ValueError): d.validate(ASSET_CATALOG)
 
     def test_protected_group_uniqueness_is_enforced_locally(self):
-        from cityg.planning.room_design import DESIGN_SCHEMA
+        from urbanweaver.planning.room_design import DESIGN_SCHEMA
         self.assertNotIn("uniqueItems",DESIGN_SCHEMA["properties"]["protected_groups"])
         with self.assertRaisesRegex(ValueError,"unique"):
             replace(design("bed"),protected_groups=("g0","g0")).validate(ASSET_CATALOG)
 
     def test_room_wire_schema_binds_catalog_without_mutating_generic_schema(self):
-        from cityg.refinement.room import ROOM_PROGRAM_RESPONSE_SCHEMA
-        from cityg.planning.room_design import DESIGN_SCHEMA
+        from urbanweaver.refinement.room import ROOM_PROGRAM_RESPONSE_SCHEMA
+        from urbanweaver.planning.room_design import DESIGN_SCHEMA
         props=ROOM_PROGRAM_RESPONSE_SCHEMA["properties"]["design"]["properties"]["groups"]["items"]["properties"]
         self.assertEqual(props["anchor"]["properties"]["category"]["enum"],sorted(ASSET_CATALOG))
         self.assertNotIn("enum",DESIGN_SCHEMA["properties"]["groups"]["items"]["properties"]["anchor"]["properties"]["category"])

@@ -1,4 +1,4 @@
-name: cityg-ovphysx
+name: urbanweaver-ovphysx
 channels:
   - conda-forge
 dependencies:

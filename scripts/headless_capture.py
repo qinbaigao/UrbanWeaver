@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Capture a CityG Web Viewer page without a desktop session.
+"""Capture a UrbanWeaver Web Viewer page without a desktop session.
 
 Start the Viewer separately, for example:
-  PYTHONPATH=src python -m cityg view outputs/.../openusd --host 127.0.0.1 --port 5187 --no-browser
+  PYTHONPATH=src python -m urbanweaver view outputs/.../openusd --host 127.0.0.1 --port 5187 --no-browser
 Then run this script against http://127.0.0.1:5187.
 """
 

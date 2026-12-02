@@ -1,12 +1,12 @@
 from copy import deepcopy
 import unittest
 
-from cityg.ccwp import build_world_program
-from cityg.issue_rechecks import issue_key
-from cityg.planning.baseline import BaselineCityPlanner
-from cityg.schemas import CitySpec,Bounds2D,Point2D,Door,InteriorObject
-from cityg.validation.visual_grounding import room_facts,check_issue,ground_review,resolution_proofs
-from cityg.review_memory import bounded_review_outcome
+from urbanweaver.ccwp import build_world_program
+from urbanweaver.issue_rechecks import issue_key
+from urbanweaver.planning.baseline import BaselineCityPlanner
+from urbanweaver.schemas import CitySpec,Bounds2D,Point2D,Door,InteriorObject
+from urbanweaver.validation.visual_grounding import room_facts,check_issue,ground_review,resolution_proofs
+from urbanweaver.review_memory import bounded_review_outcome
 
 
 class VisualGroundingTests(unittest.TestCase):
@@ -80,7 +80,7 @@ class VisualGroundingTests(unittest.TestCase):
     def test_grounding_reuses_live_checks_and_rechecks_retired_door_evidence(self):
         from tempfile import TemporaryDirectory
         from pathlib import Path
-        from cityg.memory import MemoryStore
+        from urbanweaver.memory import MemoryStore
         with TemporaryDirectory() as tmp, MemoryStore(Path(tmp)/'m.sqlite') as store:
             def verify():
                 return ground_review(self.city,{'aggregated_issues':[self.issue]},memory_store=store)
@@ -94,7 +94,7 @@ class VisualGroundingTests(unittest.TestCase):
             self.assertTrue(report['aggregated_issues'][0]['automatic_repair_allowed'])
 
     def test_preproposal_guard_narrows_stale_scope(self):
-        from cityg.refinement.room_repair_guard import RoomRepairGuard
+        from urbanweaver.refinement.room_repair_guard import RoomRepairGuard
         self.obj.rotation_deg=180
         issue={**self.issue,'editable_group_ids':['north','formerly_failed_neighbor']}
         guard=RoomRepairGuard(self.city,self.r.id,[issue])

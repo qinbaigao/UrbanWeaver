@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cityg"
+name = "urbanweaver"
 version = "0.2.0"
 description = "A hierarchical agent framework for simulation-ready city generation"
 readme = "README.md"
@@ -22,13 +22,14 @@ geospatial = ["shapely>=2.1,<3"]
 robot = ["numpy>=1.24,<3", "scipy>=1.12,<2"]
 
 [project.scripts]
-cityg = "cityg.cli:main"
+urbanweaver = "urbanweaver.cli:main"
+cityg = "urbanweaver.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-cityg = ["viewer_static/*", "viewer_static/**/*", "geometry/pedestrian_tree_profiles.json"]
+urbanweaver = ["viewer_static/*", "viewer_static/**/*", "geometry/pedestrian_tree_profiles.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

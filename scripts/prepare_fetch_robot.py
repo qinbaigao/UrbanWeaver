@@ -57,7 +57,7 @@ def convert(root, output):
     import numpy as np
     import trimesh
     from scipy.spatial import ConvexHull
-    from cityg.runtime.articulated_robot import parse_urdf, origin_matrix
+    from urbanweaver.runtime.articulated_robot import parse_urdf, origin_matrix
     urdf = root / 'fetch_description/robots/fetch.urdf'
     model = parse_urdf(urdf)
     tree = ET.parse(urdf)

@@ -3,13 +3,21 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from cityg.cli import main
-from cityg.pipeline import GenerationPipeline
-from cityg.schemas import CitySpec
-from cityg.serialization import load_city
+from urbanweaver.cli import main
+from urbanweaver.pipeline import GenerationPipeline
+from urbanweaver.schemas import CitySpec
+from urbanweaver.serialization import load_city
 
 
 class PipelineTests(unittest.TestCase):
+    def test_legacy_imports_share_canonical_types(self):
+        import cityg
+        from cityg.planning.baseline import BaselineCityPlanner as LegacyPlanner
+        from urbanweaver.planning.baseline import BaselineCityPlanner
+
+        self.assertIs(cityg.CitySpec, CitySpec)
+        self.assertIs(LegacyPlanner, BaselineCityPlanner)
+
     def test_pipeline_writes_independent_manifest(self):
         spec = CitySpec(
             name="pipeline_test",

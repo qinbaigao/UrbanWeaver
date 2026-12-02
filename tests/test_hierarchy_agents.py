@@ -3,13 +3,13 @@ import unittest
 import tempfile
 from pathlib import Path
 
-from cityg.agent_pipeline import HierarchicalAgenticGenerationPipeline
-from cityg.agents import AgentGenerationError, HierarchicalPlanningAgent, RequirementAgent
-from cityg.agents.context import ContextSection, ProgressiveContext
-from cityg.agents.hierarchy import BuildingAgent, FloorAgent, SkylineAgent, UrbanAgent, _ProgressiveProgramAgent
-from cityg.planning import HierarchicalProgram, ProgrammedCityPlanner
-from cityg.schemas import CitySpec, ZoneSpec
-from cityg.validation import CityValidator
+from urbanweaver.agent_pipeline import HierarchicalAgenticGenerationPipeline
+from urbanweaver.agents import AgentGenerationError, HierarchicalPlanningAgent, RequirementAgent
+from urbanweaver.agents.context import ContextSection, ProgressiveContext
+from urbanweaver.agents.hierarchy import BuildingAgent, FloorAgent, SkylineAgent, UrbanAgent, _ProgressiveProgramAgent
+from urbanweaver.planning import HierarchicalProgram, ProgrammedCityPlanner
+from urbanweaver.schemas import CitySpec, ZoneSpec
+from urbanweaver.validation import CityValidator
 
 
 class FakeService:
@@ -37,7 +37,7 @@ def final(program):
 
 class ProgressiveContextTests(unittest.TestCase):
     def test_role_keyed_archetypes_inside_array_preserve_floor_roles_and_counts(self):
-        from cityg.planning.programs import FloorSpaceProfile
+        from urbanweaver.planning.programs import FloorSpaceProfile
         roles = {'ground': {'role':'ground','preferred_room_count':4},
                  'typical': {'role':'typical','preferred_room_count':7}}
         parse = lambda value: FloorSpaceProfile.from_dict({'function':'residential','archetypes':value})
@@ -107,7 +107,7 @@ class HierarchyAgentTests(unittest.TestCase):
         self.assertEqual(len(result.attempts), 6)
 
     def test_urban_enum_array_gets_typed_repair_feedback(self):
-        from cityg.planning.programs import UrbanProgram
+        from urbanweaver.planning.programs import UrbanProgram
         program={'district_order':['zone_00','zone_01'],'road_pattern':'connected_grid',
                  'block_traversal':['row_major'],'collector_policy':'perimeter'}
         with self.assertRaisesRegex(ValueError,'one scalar string'):

@@ -3,18 +3,18 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from cityg.geometry import GeometryCompiler
-from cityg.pipeline import GenerationPipeline
-from cityg.planning import BaselineCityPlanner
-from cityg.schemas import CitySpec
-from cityg.services import OpenUSDBackend
-from cityg.usd import UsdaPackageValidator, UsdaWriter
+from urbanweaver.geometry import GeometryCompiler
+from urbanweaver.pipeline import GenerationPipeline
+from urbanweaver.planning import BaselineCityPlanner
+from urbanweaver.schemas import CitySpec
+from urbanweaver.services import OpenUSDBackend
+from urbanweaver.usd import UsdaPackageValidator, UsdaWriter
 
 
 class OpenUSDBackendTests(unittest.TestCase):
     def test_incremental_repartition_replaces_edges_even_for_stable_room_ids(self):
-        from cityg.subtree_transactions import FloorSubtreePlanner
-        from cityg.geometry.incremental import merge_building_scene
+        from urbanweaver.subtree_transactions import FloorSubtreePlanner
+        from urbanweaver.geometry.incremental import merge_building_scene
         city = BaselineCityPlanner().plan(CitySpec(building_count=2, min_floors=2,
             max_floors=2, rooms_per_floor=4, seed=19))
         building = next(city.iter_buildings()); floor = building.floors[0]

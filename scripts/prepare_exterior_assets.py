@@ -21,13 +21,13 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlparse
 
-from cityg.asset_curation import _canonicalize_document, _document_metrics, _read_gltf, _write_glb
-from cityg.assets import AssetRecord, AssetRegistry
-from cityg.facade_runtime import _selected_bounds, _clone_nodes, _prune_for_nodes, _prune_binary_payloads
+from urbanweaver.asset_curation import _canonicalize_document, _document_metrics, _read_gltf, _write_glb
+from urbanweaver.assets import AssetRecord, AssetRegistry
+from urbanweaver.facade_runtime import _selected_bounds, _clone_nodes, _prune_for_nodes, _prune_binary_payloads
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://api.polyhaven.com"
-USER_AGENT = "CityG-exterior-asset-preparation/1.0 (+https://polyhaven.com)"
+USER_AGENT = "UrbanWeaver-exterior-asset-preparation/1.0 (+https://polyhaven.com)"
 
 
 def write_json(path: Path, payload: dict) -> None:

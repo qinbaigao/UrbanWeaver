@@ -4,7 +4,7 @@
 
 UrbanWeaver 可以直接用 Web Viewer 截图。Playwright 在无桌面的环境中启动 Chromium，`headless_capture.py` 使用 SwiftShader，在没有 RTX 显卡或 Isaac Sim 的服务器上也能运行。
 
-Viewer 每次刷新几何都会开启新一轮资产加载。`window.citygObservation.waitForAssets` 跟踪尚未就绪的 GLB；当前资产全部加载成功或已采用替代几何后，渲染器才截图。`--wait-ms` 用于加载完成后短暂等待画面稳定。`render_observation_plan.py` 另有 `--asset-timeout-ms`，并将结果写入 `asset_load_status.json`。
+Viewer 每次刷新几何都会开启新一轮资产加载。`window.urbanweaverObservation.waitForAssets` 跟踪尚未就绪的 GLB；当前资产全部加载成功或已采用替代几何后，渲染器才截图。`--wait-ms` 用于加载完成后短暂等待画面稳定。`render_observation_plan.py` 另有 `--asset-timeout-ms`，并将结果写入 `asset_load_status.json`。
 
 如果截图用于判断家具或立面细节，应同时查看 `failed`、替代资产和代理几何的计数以及当前渲染模式。`ready=true` 也可能包含代理几何。自动截图不打开桌面浏览器标签页。每个视点的耗时分为相机调整、等待资产和截图三个部分。
 
@@ -12,10 +12,10 @@ Viewer 每次刷新几何都会开启新一轮资产加载。`window.citygObserv
 
 ## 安装
 
-在运行项目的 Python 环境中安装 Playwright 和配套的 Chromium。下面以 `cityG` 环境为例。
+在运行项目的 Python 环境中安装 Playwright 和配套的 Chromium。下面以 `urbanweaver` 环境为例。
 
 ```bash
-conda activate cityG
+conda activate urbanweaver
 python -m pip install playwright
 python -m playwright install chromium
 ```
@@ -35,15 +35,15 @@ python -m playwright install --with-deps chromium
 在仓库根目录打开两个终端。以下命令假设自然语言生成结果位于 `outputs/mixed_district`。终端 A 启动 Viewer 服务：
 
 ```bash
-conda activate cityG
-PYTHONPATH=src python -m cityg view outputs/mixed_district/final/openusd \
+conda activate urbanweaver
+PYTHONPATH=src python -m urbanweaver view outputs/mixed_district/final/openusd \
   --host 127.0.0.1 --port 5187 --no-browser
 ```
 
 终端 B 设置视点并截图：
 
 ```bash
-conda activate cityG
+conda activate urbanweaver
 python scripts/headless_capture.py \
   --url http://127.0.0.1:5187 \
   --output outputs/mixed_district/visual_review/view.png \
@@ -54,7 +54,7 @@ python scripts/headless_capture.py \
 高质量静帧可用 `--quality-profile presentation`，需要与手动浏览的效果对应时可用 `interactive`。如需用 VLM 核对这张截图，执行：
 
 ```bash
-PYTHONPATH=src python -m cityg visual-review \
+PYTHONPATH=src python -m urbanweaver visual-review \
   outputs/mixed_district/visual_review/view.png \
   --output outputs/mixed_district/visual_review/report.json
 ```
@@ -64,7 +64,7 @@ PYTHONPATH=src python -m cityg visual-review \
 以下命令会自行启动和关闭 Viewer 服务，负责修复前的观察以及修复后的局部复查：
 
 ```bash
-PYTHONPATH=src python -m cityg adaptive-review \
+PYTHONPATH=src python -m urbanweaver adaptive-review \
   outputs/mixed_district/final/openusd \
   --output outputs/adaptive_review_run \
   --base-url http://127.0.0.1:8000/v1 \

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download a small CC0 tileable ground-material pack from Poly Haven.
 
-The script downloads only the 2K JPG channels consumed by CityG's portable
+The script downloads only the 2K JPG channels consumed by UrbanWeaver's portable
 Viewer and OpenUSD material export: diffuse, tangent-space normal, roughness,
 and ambient occlusion.  Every file is checksum verified and provenance is
 stored alongside the material so the pack can be redistributed or replaced
@@ -28,7 +28,7 @@ MATERIALS = {
     "gravel_ground_01": "gravel",
 }
 API_ROOT = "https://api.polyhaven.com"
-USER_AGENT = "CityG-ground-material-downloader/1.0 (+https://polyhaven.com)"
+USER_AGENT = "UrbanWeaver-ground-material-downloader/1.0 (+https://polyhaven.com)"
 CHANNELS = {
     "base_color": "Diffuse",
     "normal": "nor_gl",

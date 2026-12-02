@@ -2,8 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from cityg.services.interfaces import ChatMessage, ModelEndpoint
-from cityg.services.openai_compatible import OpenAICompatibleService
+from urbanweaver.services.interfaces import ChatMessage, ModelEndpoint
+from urbanweaver.services.openai_compatible import OpenAICompatibleService
 
 
 class ModelServiceTests(unittest.TestCase):
@@ -27,7 +27,7 @@ class ModelServiceTests(unittest.TestCase):
         endpoint = ModelEndpoint("http://127.0.0.1:8000/v1", "local-model")
         service = OpenAICompatibleService(endpoint)
         self.assertIsNone(service.api_key)
-        self.assertEqual(endpoint.api_key_env, "CITYG_MODEL_API_KEY")
+        self.assertEqual(endpoint.api_key_env, "URBANWEAVER_MODEL_API_KEY")
 
     def test_endpoint_has_bounded_non_thinking_defaults(self):
         endpoint = ModelEndpoint("http://127.0.0.1:8000/v1", "local-model")

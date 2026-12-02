@@ -646,7 +646,7 @@ function updateKeyboardNavigation(deltaSeconds) {
   controls.target.add(translation);
 
   // Arrow keys orbit around the current target. The explicit z-up rotation
-  // keeps this usable with CityG's OpenUSD convention and the viewer's camera.
+  // keeps this usable with UrbanWeaver's OpenUSD convention and the viewer's camera.
   const yaw = (state.navigationKeys.has("arrowleft") ? 1 : 0)
     - (state.navigationKeys.has("arrowright") ? 1 : 0);
   const pitch = (state.navigationKeys.has("arrowup") ? 1 : 0)
@@ -750,7 +750,7 @@ async function fetchJson(name, required = false) {
 
 async function loadServerScene() {
   if (state.data) taskReplay?.reset();
-  setLoading(true, "Loading CityG manifests");
+  setLoading(true, "Loading UrbanWeaver manifests");
   let configResponse = await fetch("/api/config", { cache: "no-store" });
   if (!configResponse.ok) configResponse = await fetch("./viewer-config.json", { cache: "no-store" });
   if (!configResponse.ok) throw new Error("Viewer configuration is unavailable");
@@ -811,7 +811,7 @@ async function loadFolder(fileList) {
 async function loadOverview(raw, fetchJson) {
   const geometry = raw["geometry_manifest.json"];
   if (!geometry.streaming) return;
-  if (geometry.streaming.version !== 1) throw new Error("Unsupported CityG geometry streaming version");
+  if (geometry.streaming.version !== 1) throw new Error("Unsupported UrbanWeaver geometry streaming version");
   geometry.primitives = [];
   for (const part of geometry.streaming.overview) {
     const data = await fetchJson(part.file, true);
@@ -1706,7 +1706,7 @@ function loadEnvironment(config) {
     environmentLoads.delete(url);
     if (url !== currentEnvironmentUrl) return;
     environmentState = 'failed';
-    console.warn("CityG: failed to load HDR environment", error);
+    console.warn("UrbanWeaver: failed to load HDR environment", error);
   }
   })();
   return environmentPromise;
@@ -1984,7 +1984,7 @@ function renderResolvedAssets(primitives) {
       if (generation === state.assetRenderGeneration) status.loaded += 1;
     } catch (error) {
       if (generation === state.assetRenderGeneration) {
-        console.warn(`CityG: failed to load GLB asset ${assetId}`, error);
+        console.warn(`UrbanWeaver: failed to load GLB asset ${assetId}`, error);
         if (status.errors.length < 32) status.errors.push({
           asset_id: assetId, primitive_id: primitive.id,
           reason: String(error?.message || error).slice(0, 500),
@@ -1993,7 +1993,7 @@ function renderResolvedAssets(primitives) {
           addAssetFallback(primitive);
           status.fallback += 1;
         } catch (fallbackError) {
-          console.warn(`CityG: failed to create fallback for ${assetId}`, fallbackError);
+          console.warn(`UrbanWeaver: failed to create fallback for ${assetId}`, fallbackError);
           status.failed += 1;
         }
       }
@@ -3317,7 +3317,7 @@ function geometryContentSignature() {
 }
 
 async function setObservationView(spec) {
-  if (!state.data) throw new Error("CityG scene is not loaded yet");
+  if (!state.data) throw new Error("UrbanWeaver scene is not loaded yet");
   applyObservationState(spec);
   if (!Array.isArray(spec.camera_position) && state.mode === "room") focusRoom();
   if (!Array.isArray(spec.camera_position) && ["floor", "floor_plan"].includes(state.mode)) {
@@ -3566,7 +3566,7 @@ function exportRenderView({download = true} = {}) {
   return doc;
 }
 
-window.citygObservation = {
+window.urbanweaverObservation = window.citygObservation = {
   ready: false,
   setView: setObservationView,
   getAssetStatus: observationAssetStatus,
